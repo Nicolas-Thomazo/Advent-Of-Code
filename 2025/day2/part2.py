@@ -7,7 +7,7 @@ from pathlib import Path
 ######################
 
 
-def get_content(use_demo: bool) -> list:
+def get_content(use_demo: bool) -> str:
     print("*" * 50, "Import Data", "*" * 50)
     if use_demo:
         file = Path("input_example.txt")
@@ -16,10 +16,10 @@ def get_content(use_demo: bool) -> list:
 
     with open(file) as f:
         content: str = f.read()
-    content_list: list[str] = content.split(",")
-    if "\n" in content_list[-1]:
-        content_list[-1] = content_list[-1][:-1]
-    return content_list
+    # content_list: list[str] = content.split(",")
+    # if "\n" in content_list[-1]:
+    # content_list[-1] = content_list[-1][:-1]
+    return content
 
 
 input = get_content(use_demo=False)
