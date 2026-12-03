@@ -88,4 +88,19 @@
         "connectionId": "MySonarConnection",
         "projectKey": "org.sonarqube:chatbdf"
     },
+    //
+    // ###################################
+    // ###### Autocomplétion LLM #########
+    // ###################################
+    //
+    // Désactive l'autocomplétion inline de GitHub Copilot sur ce workspace
+    "github.copilot.enable": {
+        "*": false,
+        "python": false
+    },
+    "github.copilot.editor.enableAutoCompletions": false,
+    // Désactive les suggestions "next edit" (modification de la ligne suivante)
+    "github.copilot.nextEditSuggestions.enabled": false,
+    // Coupe toutes les inline suggestions, quelle que soit l'extension
+    "editor.inlineSuggest.enabled": false,
 }
