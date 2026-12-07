@@ -24,6 +24,13 @@ input = get_content(use_demo=True)
 print(f"{input=}")
 # %%
 one_input = "o??v???y"
+constraints = {}
+for i, caractere in enumerate(one_input):
+    liste_for_char = constraints.get(caractere,[])
+    print(f"{liste_for_char=}")
+    constraints.update({caractere: liste_for_char+[i]})
+print(f"{constraints=}")
+# %%
 size = len(one_input)
 is_valid = False
 n_operation = 1
@@ -31,8 +38,8 @@ current_list = [one_input[0]]
 while not is_valid and n_operation < size:
     for i in range(size):
         index = size % len(current_list)
-        #if one_input[i]=="?":
-        if one_input[i] != current_list[index] and one_input[i]!="?":
+        # if one_input[i]=="?":
+        if one_input[i] != current_list[index] and one_input[i] != "?":
             current_list.append(one_input[i])
             print(f"not valid for {n_operation=} -> break")
             break
