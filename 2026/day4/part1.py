@@ -26,9 +26,9 @@ print(f"{input=}")
 one_input = "o??v???y"
 constraints = {}
 for i, caractere in enumerate(one_input):
-    liste_for_char = constraints.get(caractere,[])
+    liste_for_char = constraints.get(caractere, [])
     print(f"{liste_for_char=}")
-    constraints.update({caractere: liste_for_char+[i]})
+    constraints.update({caractere: liste_for_char + [i + 1]})
 print(f"{constraints=}")
 # %%
 size = len(one_input)
@@ -53,3 +53,17 @@ while not is_valid and n_operation < size:
 # Si le résultat a été vu c'est qu'il n'est pas valide on augmente n_operation
 
 # Comment récupérer les contraintes ?
+n_operation = 1
+is_valid = False
+while not is_valid and n_operation < size:
+    set_dict = set()
+    for key, liste_constraints in constraints.items():
+        print(f"key={key}")
+        for index in liste_constraints:
+            # if index%n_operation:
+            set_dict.add(index % n_operation)
+    if
+        n_operation+=1
+
+set_dict
+# %%
