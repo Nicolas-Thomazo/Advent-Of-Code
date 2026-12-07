@@ -24,6 +24,7 @@ input = get_content(use_demo=True)
 print(f"{input=}")
 # %%
 one_input = "o??v???y"
+one_input="rgbrgbrgbr"
 constraints = {}
 for i, caractere in enumerate(one_input):
     liste_for_char = constraints.get(caractere, [])
@@ -58,12 +59,19 @@ is_valid = False
 while not is_valid and n_operation < size:
     set_dict = set()
     for key, liste_constraints in constraints.items():
-        print(f"key={key}")
+        #print(f"key={key}")
+        if key=="?":
+            continue
         for index in liste_constraints:
             # if index%n_operation:
             set_dict.add(index % n_operation)
-    if
+    print(f"at {n_operation} {set_dict=}")
+    if len(set_dict)!=len(constraints)-1:
         n_operation+=1
+    else:
+        print(f"find valid for {n_operation}")
+        is_valid=True
 
-set_dict
+
+print(f"{n_operation=} and {set_dict=}")
 # %%
