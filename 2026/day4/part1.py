@@ -22,27 +22,7 @@ def get_content(use_demo: bool) -> list:
 
 input = get_content(use_demo=False)
 print(f"{input=}")
-# %%
-one_input = "o??v???y"
-one_input = "rgbrgbrgbr"
 
-
-# %%
-# is_valid = False
-# n_operation = 1
-# current_list = [one_input[0]]
-# while not is_valid and n_operation < size:
-#     for i in range(size):
-#         index = size % len(current_list)
-#         # if one_input[i]=="?":
-#         if one_input[i] != current_list[index] and one_input[i] != "?":
-#             current_list.append(one_input[i])
-#             print(f"not valid for {n_operation=} -> break")
-#             break
-#     n_operation += 1
-#     print(f"operation is now {current_list}")
-
-# %%
 # On boucle pour chaque n_operation possible jsuqu'a ce qu'il ne soit plus valide
 # On fait pour chacune des contraintes index_contrainte%n_operations
 # Si le résultat n'a pas déjà été vu on le mets dans un set et on passe a la contrainte suivante
