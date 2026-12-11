@@ -1,5 +1,6 @@
 # %%
 import math
+import re
 from enum import Enum, auto
 from pathlib import Path
 
@@ -19,12 +20,11 @@ def get_content(use_demo: bool) -> list:
 
     with open(file) as f:
         content: str = f.read()
-    content_list: list[str] = content.split("\n")
-    content_list = content_list[:-1]
+    content_list: list[str] = content.split("\n")[0].split(" ")
     return content_list
 
 
-input = get_content(use_demo=True)
+input = get_content(use_demo=False)
 size_input = len(input), len(input[0])
 print(f"{size_input=}\n{input}")
 
@@ -51,7 +51,39 @@ class Button(BaseModel):
         return f"[{self.value, self.operation}]"
 
 
-set_number = set()
+def construct_input(input) -> list[Button]:
+    liste_buttons = []
+    for x in input:
+        replace_if_exist = 0
+        if re.search(r"\[\d\]", x):
+            found = re.search(r"\d", x).group(0)  # type:ignore
+            operation = Operation.add
+        elif re.search(r"\[\*\d\]", x):
+            found = re.search(r"\d", x).group(0)  # type:ignore
+            operation = Operation.multiply
+        elif re.search(r"\[bksp\]", x):
+            found = 0
+            operation = Operation.bksp
+        elif re.search(r"\[\/\d\]", x):
+            found = re.search(r"\d", x).group(0)  # type:ignore
+            operation = Operation.divide
+        elif re.search(r"\[oct\]", x):
+            found = 0
+            operation = Operation.octal
+        elif re.search(r"\[\d->\d\]", x):
+            match = re.search(r"(\d)->(\d)", x)
+            found = match.group(2)  # type: ignore
+            replace_if_exist = int(match.group(1))  # type: ignore
+            operation = Operation.replace
+        else:
+            raise ValueError("operation should be assigned")
+
+        liste_buttons.append(
+            Button(
+                value=int(found), operation=operation, value_to_replace=replace_if_exist
+            )
+        )
+    return liste_buttons
 
 
 def resolve(button, previous_val):
@@ -70,10 +102,13 @@ def resolve(button, previous_val):
     elif operation == Operation.octal:
         new_val = oct(previous_val)[2:]
     elif operation == Operation.replace:
-        new_val = f"{previous_val}".replace(str(button.value_to_replace), str(button.value))
+        new_val = f"{previous_val}".replace(
+            str(button.value_to_replace), str(button.value)
+        )
     return int(new_val)
 
 
+# %%
 res = resolve(Button(value=9, operation=Operation.add), 0)
 res = resolve(Button(value=2, operation=Operation.divide), res)
 res = resolve(Button(value=2, operation=Operation.divide), res)
@@ -88,9 +123,10 @@ res = resolve(Button(value=0, operation=Operation.octal), res)
 assert res == 13
 res = resolve(Button(value=9, operation=Operation.add), 0)
 res = resolve(Button(value=9, operation=Operation.multiply), res)
-res = resolve(Button(value=9, operation=Operation.replace,value_to_replace=1), res)
+res = resolve(Button(value=9, operation=Operation.replace, value_to_replace=1), res)
 assert res == 89
 # %%
+set_number = set()
 
 
 class Graph:
@@ -107,7 +143,7 @@ class Graph:
         self.depth: int = depth
         updated_val = resolve(button, previous_val)
         set_number.add(updated_val)
-        print(f"{set_number}")
+        # print(f"{set_number}")
 
         if self.depth < max_depth:
             graph_childrens: list = []
@@ -122,8 +158,6 @@ class Graph:
                     )
                 )
             self.enfants = graph_childrens
-        else:
-            print("Stop going donw")
 
     def __repr__(self):
         size = 0
@@ -134,32 +168,13 @@ class Graph:
         )
 
 
-list_buttons = [
-    Button(value=9, operation=Operation.add),
-    Button(value=9, operation=Operation.multiply),
-    Button(value=2, operation=Operation.divide),
-    # Button(value=2, operation=Operation.divide),
-    Button(value=0, operation=Operation.octal),
-    Button(value=0, operation=Operation.bksp),
-]
-
-g1 = Graph(list_buttons[0], enfants=list_buttons, depth=1, max_depth=3, previous_val=0)
+liste_buttons = construct_input(input)
+print(f"{liste_buttons=}")
+for starter in liste_buttons:
+    g1 = Graph(starter, enfants=liste_buttons, depth=1, max_depth=3, previous_val=0)
 
 the_sum = 0
 for x in set_number:
     the_sum += x
 print(f"solution is {the_sum}")
-# %%
-max_depth = 3
-depth = 0
-all_possibles_paths = []
-# while max_depth>depth:
-#     for enfant in g1.enfants:
-
-#     all_possibles_paths.append()
-
-
-# %%
-
-
 # %%
