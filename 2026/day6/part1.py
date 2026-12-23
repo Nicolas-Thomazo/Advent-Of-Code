@@ -64,7 +64,21 @@ for x in corners:
 start = 6
 end = 7
 
-visited=set()
-current=start
-while end not in visited:
-    graph[current] 
+visited = set()
+q = deque([start])
+niveau = 0
+found = False
+while not found:
+    print(f"q={q}")
+    niveau+=1
+    current = q.pop()
+    voisins = graph[current]    
+    for x in voisins:
+        if x not in visited:
+            q.append(x)
+            visited.add(x)
+        if x == end:
+            print(f"TERMINE {niveau=}")
+            found = True
+
+# %%
