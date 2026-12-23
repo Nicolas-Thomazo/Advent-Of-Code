@@ -40,7 +40,7 @@ def create_graph(input):
 
 
 graph = create_graph(input)
-graph
+print(graph)
 # %%
 corners = []
 queue = deque()
@@ -56,3 +56,15 @@ grid_size = (dim, dim)
 print(f"Corners are {corners} and size of the grid is {grid_size}")
 print(f"Possibilites are {queue=}")
 # %%
+start = queue.pop()
+for x in corners:
+    end = x
+
+# %%
+start = 6
+end = 7
+
+visited=set()
+current=start
+while end not in visited:
+    graph[current] 
